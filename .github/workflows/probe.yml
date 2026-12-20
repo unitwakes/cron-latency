@@ -1,0 +1,38 @@
+name: probe
+# One line per minute so github.event.schedule says exactly which minute this run was for.
+# Minutes: the top of the hour, the backlog right after it (:07, :17), the half hour, and the calm second half (:47).
+on:
+  schedule:
+    - cron: "0 * * * *"
+    - cron: "7 * * * *"
+    - cron: "17 * * * *"
+    - cron: "30 * * * *"
+    - cron: "47 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: measure and commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          git config user.name "cron-latency probe"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Concurrent runs append to the same CSV: start from the latest main each try, so a push race never conflicts.
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            node probe.mjs
+            git add data
+            git diff --cached --quiet && exit 0
+            git commit -qm "probe: ${SCHEDULE} run ${GITHUB_RUN_ID}"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 4))
+          done
+          exit 1
