@@ -1,13 +1,30 @@
 name: probe
-# One line per minute so github.event.schedule says exactly which minute this run was for.
+# 20 lines: 5 minutes x 4 hour classes (hour mod 4). github.event.schedule names the minute AND the hour mod 4,
+# so a run is attributed to the right slot even if it starts up to 4 hours late.
+# (v1 used one line per minute, "M * * * *": any delay over 60 min wrapped around and looked like a small one.)
 # Minutes: the top of the hour, the backlog right after it (:07, :17), the half hour, and the calm second half (:47).
 on:
   schedule:
-    - cron: "0 * * * *"
-    - cron: "7 * * * *"
-    - cron: "17 * * * *"
-    - cron: "30 * * * *"
-    - cron: "47 * * * *"
+    - cron: "0 0,4,8,12,16,20 * * *"
+    - cron: "0 1,5,9,13,17,21 * * *"
+    - cron: "0 2,6,10,14,18,22 * * *"
+    - cron: "0 3,7,11,15,19,23 * * *"
+    - cron: "7 0,4,8,12,16,20 * * *"
+    - cron: "7 1,5,9,13,17,21 * * *"
+    - cron: "7 2,6,10,14,18,22 * * *"
+    - cron: "7 3,7,11,15,19,23 * * *"
+    - cron: "17 0,4,8,12,16,20 * * *"
+    - cron: "17 1,5,9,13,17,21 * * *"
+    - cron: "17 2,6,10,14,18,22 * * *"
+    - cron: "17 3,7,11,15,19,23 * * *"
+    - cron: "30 0,4,8,12,16,20 * * *"
+    - cron: "30 1,5,9,13,17,21 * * *"
+    - cron: "30 2,6,10,14,18,22 * * *"
+    - cron: "30 3,7,11,15,19,23 * * *"
+    - cron: "47 0,4,8,12,16,20 * * *"
+    - cron: "47 1,5,9,13,17,21 * * *"
+    - cron: "47 2,6,10,14,18,22 * * *"
+    - cron: "47 3,7,11,15,19,23 * * *"
   workflow_dispatch:
 permissions:
   contents: write
