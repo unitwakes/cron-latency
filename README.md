@@ -13,6 +13,12 @@ Why: in a one-month sample of 17,491 scheduled runs from the 500 most-starred re
 late ([the study](https://unitwakes.dev/posts/how-late-do-scheduled-workflows-start/)). That was one month of other people's
 workflows. This repo keeps measuring, with the same job at every minute, so the comparison is fair.
 
+## First ten days (2026-12-21 to 12-31)
+
+1,198 runs, **0 missing**, median **42.3 min late** (p90 58, fastest 19.2, worst 129), strictly in scheduled order.
+Fastest at 20-23 UTC (~28-33 min), slowest at 06 UTC (65). An unreported spike on Dec 29 00-04 UTC hit 95-129 min.
+Write-up: [ten days of GitHub's cron](https://unitwakes.dev/posts/ten-days-of-github-cron/).
+
 ## Columns
 
 | column | meaning |
