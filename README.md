@@ -8,6 +8,8 @@ Each run asks the API when GitHub created it, compares that with the minute it a
 
 Chart: **[cron.unitwakes.dev/github-actions-cron-delay](https://cron.unitwakes.dev/github-actions-cron-delay)**
 
+Live status: **[is GitHub cron slow right now?](https://cron.unitwakes.dev/github-cron-status)** [![github cron](https://cron.unitwakes.dev/github-cron-status.svg)](https://cron.unitwakes.dev/github-cron-status)
+
 Why: in a one-month sample of 17,491 scheduled runs from the 500 most-starred repos, runs at 00:00 UTC started a median
 18.6 minutes late, runs at 00:01-00:20 UTC 26.9 minutes late, and runs in the second half of other hours under 4 minutes
 late ([the study](https://unitwakes.dev/posts/how-late-do-scheduled-workflows-start/)). That was one month of other people's
